@@ -7,8 +7,6 @@ namespace TaskProject.Validators
     {
         public RegisterDtoValidator()
         {
-            RuleFor(x => x.Name).Must(x => false).WithMessage("ТЕСТ: ВАЛИДАТОР РАБОТАЕТ!");
-
             RuleFor(x => x.Name)
                 .NotEmpty().WithMessage("Имя обязательно")
                 .Length(2, 100).WithMessage("Имя должно быть от 2 до 100 символов");
