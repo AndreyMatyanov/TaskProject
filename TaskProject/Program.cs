@@ -50,6 +50,8 @@ try
         options.Filters.Add<ValidationFilter>();
     });
 
+    builder.Services.AddValidatorsFromAssemblyContaining<CreateTaskDtoValidator>();
+
     // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
     builder.Services.AddOpenApi(options =>
     {
