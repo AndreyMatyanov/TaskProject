@@ -99,6 +99,9 @@ try
     builder.Services.AddAutoMapper(CFG => CFG.AddProfile<MappingProfile>());
 
     var jwt = builder.Configuration.GetSection("JwtSettings");
+    var jwtSecret = jwt["SecretKey"];
+    if (string.IsNullOrWhiteSpace(jwtSecret))
+        throw new InvalidOperationException("JwtSettings:SecretKey не может быть пустым. Убедитесь, что вы установили переменную окружения или значение в appsettings.json");
 
     builder.Services.AddAuthentication(options =>
     {
@@ -115,7 +118,7 @@ try
             ValidateIssuerSigningKey = true,
             ValidIssuer = jwt["Issuer"],
             ValidAudience = jwt["Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt["SecretKey"]!)),
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret!)),
             ClockSkew = TimeSpan.FromMinutes(2)
         };
     })
