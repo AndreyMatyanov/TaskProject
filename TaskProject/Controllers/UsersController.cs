@@ -32,7 +32,10 @@ namespace TaskProject.Controllers
 
         [HttpPost]
         public async Task<ActionResult<UserResponseDto>> Create([FromBody] CreateUserDto dto)
-            => CreatedAtAction(nameof(GetById), new { id = (await _userService.CreateUserAsync(dto)).Id }, await _userService.CreateUserAsync(dto));
+        {
+            var user = await _userService.CreateUserAsync(dto);
+            return CreatedAtAction(nameof(GetById), new { id = user.Id }, user);
+        }
 
         [HttpPut("{id}")]
         public async Task<ActionResult<UserResponseDto>> Update(int id, [FromBody] UpdateUserDto dto)
