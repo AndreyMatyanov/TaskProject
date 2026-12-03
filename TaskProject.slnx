@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path="README.txt" />
+  </Folder>
   <Project Path="TaskProject.Tests/TaskProject.Tests.csproj" />
   <Project Path="TaskProject/TaskProject.csproj" />
 </Solution>
