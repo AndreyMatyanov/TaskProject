@@ -23,7 +23,7 @@ Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Override("Microsoft.Hosting.Lifetime", LogEventLevel.Information) 
     .MinimumLevel.Override("System", LogEventLevel.Warning)
     .WriteTo.Console(
-        outputTemplate: "[{Timestaml::HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}"
+        outputTemplate: "[{Timestaml:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}"
     )
     .WriteTo.File(
         path: "logs/log-.txt",
@@ -101,7 +101,7 @@ try
     var jwt = builder.Configuration.GetSection("JwtSettings");
     var jwtSecret = jwt["SecretKey"];
     if (string.IsNullOrWhiteSpace(jwtSecret))
-        throw new InvalidOperationException("JwtSettings:SecretKey не может быть пустым. Убедитесь, что вы установили переменную окружения или значение в appsettings.json");
+        throw new InvalidOperationException("JwtSettings:SecretKey не задан. Укажите его (не короче 32 символов) в User Secrets или переменной окружения JwtSettings__SecretKey.");
 
     builder.Services.AddAuthentication(options =>
     {
@@ -155,14 +155,6 @@ try
                 return Task.CompletedTask;
             }
         };
-    });
-
-    builder.Services.AddAuthorization(options =>
-    {
-        options.DefaultPolicy = new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder()
-            .AddAuthenticationSchemes(CookieAuthenticationDefaults.AuthenticationScheme, JwtBearerDefaults.AuthenticationScheme)
-            .RequireAuthenticatedUser()
-            .Build();
     });
 
     builder.Services.AddAuthorization(options =>

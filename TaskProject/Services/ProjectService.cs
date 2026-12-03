@@ -19,12 +19,6 @@ namespace TaskProject.Services
 
         public async Task<IEnumerable<ProjectResponseDto>> GetAllProjectsAsync()
         {
-            var projects = await _context.Projects.ToListAsync();
-            return _mapper.Map<IEnumerable<ProjectResponseDto>>(projects);
-        }
-
-        public async Task<IEnumerable<ProjectResponseDto>> GetProjectsByUserIdAsync()
-        {
             var projects = await _context.Projects.AsNoTracking().ToListAsync();
             return _mapper.Map<IEnumerable<ProjectResponseDto>>(projects);
         }
