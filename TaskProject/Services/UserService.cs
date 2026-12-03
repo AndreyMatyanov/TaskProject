@@ -35,6 +35,7 @@ namespace TaskProject.Services
                 throw new InvalidOperationException("Пользователь с таким Email уже существует");
 
             var user = _mapper.Map<User>(dto);
+            user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password);
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
             return _mapper.Map<UserResponseDto>(user);
