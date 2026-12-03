@@ -55,8 +55,7 @@ namespace TaskProject.Tests.Services
             {
                 Name = "Тестовый пользователь",
                 Email = "test@example.com",
-                Password = "Password123",
-                Role = "User"
+                Password = "Password123"
             };
 
             var result = await authService.RegisterAsync(dto);

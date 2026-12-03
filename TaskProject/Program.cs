@@ -23,7 +23,7 @@ Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Override("Microsoft.Hosting.Lifetime", LogEventLevel.Information) 
     .MinimumLevel.Override("System", LogEventLevel.Warning)
     .WriteTo.Console(
-        outputTemplate: "[{Timestaml:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}"
+        outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}"
     )
     .WriteTo.File(
         path: "logs/log-.txt",
