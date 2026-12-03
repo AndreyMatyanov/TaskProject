@@ -159,14 +159,6 @@ try
 
     builder.Services.AddAuthorization(options =>
     {
-        options.DefaultPolicy = new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder()
-            .AddAuthenticationSchemes(CookieAuthenticationDefaults.AuthenticationScheme, JwtBearerDefaults.AuthenticationScheme)
-            .RequireAuthenticatedUser()
-            .Build();
-    });
-
-    builder.Services.AddAuthorization(options =>
-    {
         // Политика по умолчанию: принимаем И Cookie, И JWT
         options.DefaultPolicy = new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder()
             .AddAuthenticationSchemes(
