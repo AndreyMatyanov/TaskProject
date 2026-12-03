@@ -17,7 +17,7 @@ namespace TaskProject.Services
             _mapper = mapper;
         }
 
-        public async Task<PagedResponseDto<TaskResponseDto>> GetAllTasksAsync(int userId, TaskQueryParams queryParams)
+        public async Task<PagedResponseDto<TaskResponseDto>> GetAllTasksAsync(int userId, TaskQueryParams queryParams, CancellationToken ct = default)
         {
             IQueryable<TaskItem> query = _context.Tasks
                 .AsNoTracking()
@@ -45,12 +45,12 @@ namespace TaskProject.Services
                 ? query.OrderBy(t => t.CreatedAt) : query.OrderByDescending(t => t.CreatedAt),
             };
 
-            var totalCount = await query.CountAsync();
+            var totalCount = await query.CountAsync(ct);
 
             var tasks = await query
                 .Skip((queryParams.Page - 1) * queryParams.PageSize)
                 .Take(queryParams.PageSize)
-                .ToListAsync();
+                .ToListAsync(ct);
 
             return new PagedResponseDto<TaskResponseDto>
             {
@@ -61,51 +61,51 @@ namespace TaskProject.Services
             };
         }
 
-        public async Task<TaskResponseDto?> GetTaskByIdAsync(int taskId, int userId)
+        public async Task<TaskResponseDto?> GetTaskByIdAsync(int taskId, int userId, CancellationToken ct = default)
         {
             var task = await _context.Tasks
                 .AsNoTracking()
                 .Include(t => t.User)
                 .Include(t => t.Project)
-                .FirstOrDefaultAsync(t => t.Id == taskId && t.UserId == userId);
+                .FirstOrDefaultAsync(t => t.Id == taskId && t.UserId == userId, ct);
             return task == null ? null : _mapper.Map<TaskResponseDto?>(task);
         }
 
-        public async Task<TaskResponseDto> CreateTaskAsync(CreateTaskDto dto, int userId)
+        public async Task<TaskResponseDto> CreateTaskAsync(CreateTaskDto dto, int userId, CancellationToken ct = default)
         {
             if (dto.UserId != userId)
                 throw new InvalidOperationException("Нельзя создать задачу от имени другого пользователя");
             
-            if (!await _context.Projects.AnyAsync(p => p.Id == dto.ProjectId))
+            if (!await _context.Projects.AnyAsync(p => p.Id == dto.ProjectId, ct))
                 throw new InvalidOperationException($"Проект с Id {dto.ProjectId} не существует");
 
             var task = _mapper.Map<TaskItem>(dto);
             _context.Tasks.Add(task);
-            await _context.SaveChangesAsync();
-            return (await GetTaskByIdAsync(task.Id, userId))!;
+            await _context.SaveChangesAsync(ct);
+            return (await GetTaskByIdAsync(task.Id, userId, ct))!;
         }
 
-        public async Task<TaskResponseDto?> UpdateTaskAsync(int id, UpdateTaskDto dto, int userId)
+        public async Task<TaskResponseDto?> UpdateTaskAsync(int id, UpdateTaskDto dto, int userId, CancellationToken ct = default)
         {
-            var task = await _context.Tasks.FirstOrDefaultAsync(t => t.Id == id && t.UserId == userId);
+            var task = await _context.Tasks.FirstOrDefaultAsync(t => t.Id == id && t.UserId == userId, ct);
             if (task == null)
                 return null;
             if (dto.UserId != userId)
                 throw new InvalidOperationException("Нельзя изменить задачу от имени другого пользователя");
-            if (!await _context.Projects.AnyAsync(p => p.Id == dto.ProjectId))
+            if (!await _context.Projects.AnyAsync(p => p.Id == dto.ProjectId, ct))
                 throw new InvalidOperationException($"Проект с Id {dto.ProjectId} не существует");
             _mapper.Map(dto, task);
-            await _context.SaveChangesAsync();
-            return await GetTaskByIdAsync(id, userId);
+            await _context.SaveChangesAsync(ct);
+            return await GetTaskByIdAsync(id, userId, ct);
         }
 
-        public async Task<bool> DeleteTaskAsync(int id, int userId)
+        public async Task<bool> DeleteTaskAsync(int id, int userId, CancellationToken ct = default)
         {
-            var task = await _context.Tasks.FirstOrDefaultAsync(t => t.Id == id && t.UserId == userId);
+            var task = await _context.Tasks.FirstOrDefaultAsync(t => t.Id == id && t.UserId == userId, ct);
             if (task == null) return false;
 
             _context.Tasks.Remove(task);
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(ct);
             return true;
         }
     }
