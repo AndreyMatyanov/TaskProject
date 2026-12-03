@@ -101,7 +101,7 @@ try
     var jwt = builder.Configuration.GetSection("JwtSettings");
     var jwtSecret = jwt["SecretKey"];
     if (string.IsNullOrWhiteSpace(jwtSecret))
-        throw new InvalidOperationException("JwtSettings:SecretKey не может быть пустым. Убедитесь, что вы установили переменную окружения или значение в appsettings.json");
+        throw new InvalidOperationException("JwtSettings:SecretKey не задан. Укажите его (не короче 32 символов) в User Secrets или переменной окружения JwtSettings__SecretKey.");
 
     builder.Services.AddAuthentication(options =>
     {
