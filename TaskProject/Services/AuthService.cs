@@ -32,16 +32,12 @@ namespace TaskProject.Services
                 throw new InvalidOperationException("Пользователь с таким email уже существует");
             }
 
-            var role = string.IsNullOrWhiteSpace(dto.Role) ? "User" : dto.Role;
-            if (role != "User" && role != "Admin")
-                role = "User";
-
             var user = new User
             {
                 Name = dto.Name,
                 Email = dto.Email,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
-                Role = dto.Role,
+                Role = "User"
             };
 
             _context.Users.Add(user);
