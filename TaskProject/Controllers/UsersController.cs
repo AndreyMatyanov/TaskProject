@@ -31,6 +31,7 @@ namespace TaskProject.Controllers
             => Ok(await _userService.GetAllUsersForAdminAsync());
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<UserResponseDto>> Create([FromBody] CreateUserDto dto)
         {
             var user = await _userService.CreateUserAsync(dto);
@@ -38,6 +39,7 @@ namespace TaskProject.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<UserResponseDto>> Update(int id, [FromBody] UpdateUserDto dto)
         {
             var user = await _userService.UpdateUserAsync(id, dto);
@@ -45,6 +47,7 @@ namespace TaskProject.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id) 
             => await _userService.DeleteUserAsync(id) ? NoContent() : NotFound(new { message = "Пользователь не найден" });
     }
