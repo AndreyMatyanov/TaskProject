@@ -15,11 +15,11 @@ namespace TaskProject.Tests.Services
     {
         private AppDbContext CreateInMemoryDbContext()
         {
-            var oprions = new DbContextOptionsBuilder<AppDbContext>()
+            var options = new DbContextOptionsBuilder<AppDbContext>()
                 .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
                 .Options;
 
-            return new AppDbContext(oprions);
+            return new AppDbContext(options);
         }
 
         private IMapper CreateMapper()
@@ -44,7 +44,7 @@ namespace TaskProject.Tests.Services
         }
 
         [Fact]
-        public async Task GetTasksAsync_ShoulReturnOnlyUserTask()
+        public async Task GetTasksAsync_ShouldReturnOnlyUserTask()
         {
             var context = CreateInMemoryDbContext();
             var mapper = CreateMapper();
