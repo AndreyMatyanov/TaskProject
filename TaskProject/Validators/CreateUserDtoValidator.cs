@@ -15,6 +15,14 @@ namespace TaskProject.Validators
                 .NotEmpty().WithMessage("Email обязателен")
                 .EmailAddress().WithMessage("Email невалиден");
 
+            RuleFor(x => x.Password)
+                .NotEmpty().WithMessage("Пароль обязателен")
+                .MinimumLength(6).WithMessage("Пароль должен быть не менее 6 символов");
+
+            RuleFor(x => x.Role)
+                .Must(role => string.IsNullOrEmpty(role) || role == "User" || role == "Admin")
+                .WithMessage("Роль должна быть User или Admin");
+
         }
     }
 }
