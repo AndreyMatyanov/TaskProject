@@ -1,4 +1,5 @@
 # TaskProject
+![CI](https://github.com/AndreyMatyanov/TaskProject/actions/workflows/ci.yml/badge.svg)
 
 Трекер задач: пользователи создают задачи, задают статус, приоритет и срок, группируют задачи по проектам.
 
