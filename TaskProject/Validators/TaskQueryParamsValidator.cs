@@ -8,7 +8,6 @@ namespace TaskProject.Validators
         public TaskQueryParamsValidator()
         {
             RuleFor(x => x.Page)
-            .NotEmpty().WithMessage("Номер страницы обязателен")
             .GreaterThan(0).WithMessage("Page должен быть больше 0");
 
             RuleFor(x => x.PageSize)
