@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using TaskProject.DTOs;
+﻿using TaskProject.DTOs;
 using TaskProject.Validators;
 using FluentValidation.TestHelper;
 
@@ -9,35 +6,31 @@ namespace TaskProject.Tests.Validators
 {
     public class TaskQueryParamsValidatorTests
     {
-        [Fact]
-        public async Task SetQueryParamsPageZero_ShouldHaveValidationError()
+        private readonly TaskQueryParamsValidator _validator = new();
+
+        [Theory]
+        [InlineData(0)]
+        [InlineData(-1)]
+        public void Validate_InvalidPage_ShouldHaveError(int page)
         {
-            var validator = new TaskQueryParamsValidator();
-            var result = validator.TestValidate(new TaskQueryParams { Page = 0 });
+            var result = _validator.TestValidate(new TaskQueryParams { Page = page });
             result.ShouldHaveValidationErrorFor(x => x.Page);
         }
 
-        [Fact]
-        public async Task SetQueryParamsPageSizeZero_ShouldHaveValidationError()
+        [Theory]
+        [InlineData(0)]
+        [InlineData(-1)]
+        [InlineData(101)]
+        public void Validate_InvalidPageSize_ShouldHaveError(int pageSize)
         {
-            var validator = new TaskQueryParamsValidator();
-            var result = validator.TestValidate(new TaskQueryParams { PageSize = 0 });
+            var result = _validator.TestValidate(new TaskQueryParams { PageSize = pageSize });
             result.ShouldHaveValidationErrorFor(x => x.PageSize);
         }
 
         [Fact]
-        public async Task SetQueryParamsPageSizeGreatThanMax_ShouldHaveValidationError()
+        public void Validate_TaskQueryParamsDefault_ShouldNotHaveError()
         {
-            var validator = new TaskQueryParamsValidator();
-            var result = validator.TestValidate(new TaskQueryParams { PageSize = 101 });
-            result.ShouldHaveValidationErrorFor(x => x.PageSize);
-        }
-
-        [Fact]
-        public async Task SetQueryParamsDefault_ShouldNotHaveAnyValidationErrors()
-        {
-            var validator = new TaskQueryParamsValidator();
-            var result = validator.TestValidate(new TaskQueryParams());
+            var result = _validator.TestValidate(new TaskQueryParams());
             result.ShouldNotHaveAnyValidationErrors();
         }
     }
