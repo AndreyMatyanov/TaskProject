@@ -3,6 +3,10 @@
     <File Path=".gitattributes" />
     <File Path="README.md" />
   </Folder>
+  <Folder Name="/Элементы решения/.github/" />
+  <Folder Name="/Элементы решения/.github/workflows/">
+    <File Path="ci.yml" />
+  </Folder>
   <Project Path="TaskProject.Tests/TaskProject.Tests.csproj" />
   <Project Path="TaskProject/TaskProject.csproj" />
 </Solution>
